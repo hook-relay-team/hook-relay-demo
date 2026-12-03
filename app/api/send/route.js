@@ -4,8 +4,8 @@ const fail = (error, status) => Response.json({ error }, { status });
 
 // Server-side proxy, so the API key never reaches the browser.
 export async function POST(request) {
-  const blocked = localOnly(request);
-  if (blocked) return blocked;
+  // const blocked = localOnly(request);
+  // if (blocked) return blocked;
   // Requiring JSON forces a CORS preflight, so other websites cannot post here.
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
     return fail('Expected application/json', 415);
